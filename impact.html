@@ -1,0 +1,647 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          serif: ['"Playfair Display"', 'serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+        colors: {
+          brand: {
+            navy: '#012169',
+            crimson: '#C8102E',
+            slate: '#0F172A',
+            cream: '#F8FAFC'
+          }
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  .qh-impact-page { scroll-behavior: smooth; }
+  .qh-impact-page { background-color: #FAF9F6; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  .qh-impact-page .serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
+  .qh-impact-page .blur-glow { filter: blur(120px); opacity: 0.35; }
+
+  .qh-impact-page #progress-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, #012169, #C8102E); z-index: 100; transition: width 0.1s ease-out; }
+
+  .qh-impact-page .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+  .qh-impact-page .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .qh-impact-page .tilt-card { transition: transform 0.15s ease-out, box-shadow 0.3s ease; transform-style: preserve-3d; will-change: transform; }
+
+  /* Accordion */
+  .qh-impact-page .acc-panel { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.16,1,0.3,1); }
+  .qh-impact-page .acc-item.open .acc-panel { max-height: 600px; }
+  .qh-impact-page .acc-chevron { transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); }
+  .qh-impact-page .acc-item.open .acc-chevron { transform: rotate(180deg); }
+  .qh-impact-page .acc-item.open .acc-head { color: #C8102E !important; }
+
+  /* Kill Astra theme's default button hover color on accordion headers */
+  .qh-impact-page .acc-head { color: #334155 !important; }
+  .qh-impact-page .acc-head:hover,
+  .qh-impact-page .acc-head:focus,
+  .qh-impact-page .acc-head:active { color: #334155 !important; }
+  .qh-impact-page .acc-item.open .acc-head:hover,
+  .qh-impact-page .acc-item.open .acc-head:focus,
+  .qh-impact-page .acc-item.open .acc-head:active { color: #C8102E !important; }
+
+  /* Kill Astra's default blue focus ring / hover background on the accordion buttons */
+  .qh-impact-page .acc-head,
+  .qh-impact-page .acc-head:hover,
+  .qh-impact-page .acc-head:focus,
+  .qh-impact-page .acc-head:active {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    border-color: transparent !important;
+  }
+
+  /* Radial impact wheel */
+  .qh-impact-page .wheel-node { transition: all 0.35s cubic-bezier(0.16,1,0.3,1); cursor: pointer; }
+  .qh-impact-page .wheel-node.active { background-color: #C8102E !important; border-color: #C8102E !important; transform: translate(-50%,-50%) scale(1.12); }
+  .qh-impact-page .wheel-node.active .wheel-node-label { color: #C8102E; }
+  .qh-impact-page .wheel-line { transition: stroke 0.35s ease, opacity 0.35s ease; }
+
+  /* Coming soon story cards */
+  .qh-impact-page .story-card { border: 1.5px dashed #CBD5E1; }
+
+  .qh-impact-page ::selection { background: #C8102E; color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .qh-impact-page .reveal { transition: none !important; opacity: 1 !important; transform: none !important; }
+  }
+
+  .qh-impact-page .bg-brand-navy h2,
+  .qh-impact-page .bg-brand-navy h3,
+  .qh-impact-page .bg-brand-navy h4 { color: #ffffff !important; }
+
+  /* Force all Tailwind text-color utilities to win over Astra theme's heading/button/link CSS */
+  .qh-impact-page .text-brand-navy { color: #012169 !important; }
+  .qh-impact-page .text-brand-crimson { color: #C8102E !important; }
+  .qh-impact-page .text-brand-slate { color: #0F172A !important; }
+  .qh-impact-page .text-white { color: #ffffff !important; }
+  .qh-impact-page .text-slate-300 { color: #CBD5E1 !important; }
+  .qh-impact-page .text-slate-400 { color: #94A3B8 !important; }
+  .qh-impact-page .text-slate-500 { color: #64748B !important; }
+  .qh-impact-page .text-slate-700 { color: #334155 !important; }
+  .qh-impact-page .text-red-400 { color: #F87171 !important; }
+  .qh-impact-page .text-blue-100\/60 { color: rgba(219,234,254,0.6) !important; }
+  .qh-impact-page .text-blue-100\/70 { color: rgba(219,234,254,0.7) !important; }
+  .qh-impact-page .text-blue-100\/80 { color: rgba(219,234,254,0.8) !important; }
+</style>
+
+<div class="qh-impact-page font-sans text-brand-slate">
+
+<div id="progress-bar"></div>
+
+<!-- ============ SITE HEADER ============ -->
+<header class="sticky top-0 z-50 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-slate-200/60">
+  <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center shrink-0">
+      <img src="logo.png" alt="Qualifications House UK" class="h-9 md:h-10 w-auto object-contain">
+    </a>
+    <nav class="hidden lg:flex items-center gap-9 text-xs font-semibold tracking-widest uppercase">
+      <a href="index.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">Home</a>
+      <a href="about.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">About</a>
+      <a href="brand.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">Our Brands</a>
+      <a href="impact.html" class="hover:text-brand-crimson transition-colors duration-300 text-brand-crimson">Impact</a>
+      <a href="insights.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">Insights</a>
+      <a href="partnership.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">Partnership</a>
+      <a href="contact.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="mailto:Info@qh-uk.com" class="hidden md:inline-flex bg-brand-navy text-white text-[11px] font-semibold tracking-widest uppercase px-6 py-3 rounded-full hover:bg-brand-crimson transition-all duration-300">Get in Touch</a>
+      <button id="qh-menu-btn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 text-brand-navy" aria-label="Toggle menu">
+        <svg id="qh-menu-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg id="qh-menu-icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="qh-mobile-menu" class="hidden lg:hidden border-t border-slate-200/60 bg-[#FAF9F6]">
+    <nav class="flex flex-col px-6 py-4 gap-1 text-sm font-semibold tracking-wide">
+      <a href="index.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">Home</a>
+      <a href="about.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">About</a>
+      <a href="brand.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">Our Brands</a>
+      <a href="impact.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-brand-crimson">Impact</a>
+      <a href="insights.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">Insights</a>
+      <a href="partnership.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">Partnership</a>
+      <a href="contact.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">Contact</a>
+      <a href="mailto:Info@qh-uk.com" class="mt-3 text-center bg-brand-navy text-white text-xs font-semibold tracking-widest uppercase px-6 py-3 rounded-full">Get in Touch</a>
+    </nav>
+  </div>
+</header>
+<script>
+  (function () {
+    var btn = document.getElementById('qh-menu-btn');
+    var menu = document.getElementById('qh-mobile-menu');
+    var iconOpen = document.getElementById('qh-menu-icon-open');
+    var iconClose = document.getElementById('qh-menu-icon-close');
+    if (btn && menu) {
+      btn.addEventListener('click', function () {
+        menu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
+      });
+    }
+  })();
+</script>
+
+
+<div class="fixed top-0 left-1/4 w-[500px] h-[500px] bg-blue-100 rounded-full blur-glow pointer-events-none -z-10"></div>
+<div class="fixed top-[1700px] right-0 w-[600px] h-[600px] bg-red-50 rounded-full blur-glow pointer-events-none -z-10"></div>
+<div class="fixed top-[3800px] left-0 w-[500px] h-[500px] bg-blue-50 rounded-full blur-glow pointer-events-none -z-10"></div>
+
+<!-- 1. HERO -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 pt-24 pb-16 md:pt-32 md:pb-20">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+    <div class="lg:col-span-9">
+      <span class="text-xs font-bold tracking-widest text-brand-crimson uppercase mb-6 block">Impact</span>
+      <h1 class="text-4xl md:text-7xl font-light tracking-tight text-brand-navy leading-[1.08] mb-8">
+        Education That<br>
+        <span class="serif-italic font-normal text-brand-slate">Creates</span> Opportunity.
+      </h1>
+    </div>
+    <div class="lg:col-span-3 lg:pt-16 border-t lg:border-t-0 lg:border-l border-slate-300/60 pt-8 lg:pl-8">
+      <p class="text-sm text-slate-500 font-normal leading-relaxed">
+        We measure success by the opportunities created, barriers removed, and lives transformed through education &mdash; not solely by courses delivered or qualifications achieved.
+      </p>
+    </div>
+  </div>
+
+  <div class="reveal mt-16 md:mt-20 border-t border-b border-slate-200/60 py-10 md:py-14 text-center">
+    <p class="serif-italic text-2xl md:text-4xl font-normal text-brand-navy leading-snug">
+      Talent is universal. <span class="text-brand-crimson">Opportunity is not.</span>
+    </p>
+    <p class="text-sm md:text-base text-slate-500 font-light leading-relaxed max-w-2xl mx-auto mt-6">
+      Through our programmes, partnerships, and initiatives, we seek to ensure that education remains a powerful force for inclusion, empowerment, and social mobility.
+    </p>
+  </div>
+</section>
+
+<!-- 2. OUR COMMITMENT / BARRIERS -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 pb-24 md:pb-32">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+    <div class="lg:col-span-5 lg:sticky lg:top-32 reveal">
+      <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-3">Our Commitment</span>
+      <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-brand-navy mb-6">Expanding Access to Education</h2>
+      <p class="text-sm text-slate-500 font-light leading-relaxed">
+        Millions of people around the world face barriers to quality education due to circumstances beyond their control. Qualifications House UK is committed to helping address these challenges through innovative, flexible, and accessible educational solutions.
+      </p>
+    </div>
+    <div class="lg:col-span-7">
+      <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-5 reveal">Barriers We Work to Remove</span>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-5 shadow-sm hover:border-brand-navy transition-colors duration-300 flex flex-col gap-3">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#012169" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"></path></svg>
+          <p class="text-xs font-semibold text-brand-navy leading-tight">Economic Disadvantage</p>
+        </div>
+        <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-5 shadow-sm hover:border-brand-navy transition-colors duration-300 flex flex-col gap-3">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#012169" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <p class="text-xs font-semibold text-brand-navy leading-tight">Geographic Isolation</p>
+        </div>
+        <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-5 shadow-sm hover:border-brand-navy transition-colors duration-300 flex flex-col gap-3">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#012169" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 14h7l-1 8 10-12h-7l1-8z"></path></svg>
+          <p class="text-xs font-semibold text-brand-navy leading-tight">Conflict &amp; Displacement</p>
+        </div>
+        <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-5 shadow-sm hover:border-brand-navy transition-colors duration-300 flex flex-col gap-3">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#012169" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path></svg>
+          <p class="text-xs font-semibold text-brand-navy leading-tight">Language Barriers</p>
+        </div>
+        <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-5 shadow-sm hover:border-brand-navy transition-colors duration-300 flex flex-col gap-3">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#012169" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"></circle><path d="M2 21v-2a4 4 0 014-4h6a4 4 0 014 4v2"></path><path d="M17 3.5a4 4 0 010 7"></path><path d="M22 21v-2a4 4 0 00-3-3.87"></path></svg>
+          <p class="text-xs font-semibold text-brand-navy leading-tight">Social Exclusion</p>
+        </div>
+        <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-5 shadow-sm hover:border-brand-navy transition-colors duration-300 flex flex-col gap-3">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#012169" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>
+          <p class="text-xs font-semibold text-brand-navy leading-tight">Limited Educational Infrastructure</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. FOCUS AREAS (ACCORDION, FLAGSHIP HIGHLIGHTED) -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 pb-24 md:pb-32">
+  <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+    <span class="text-xs font-bold tracking-widest text-brand-crimson uppercase block mb-3">Where We Focus</span>
+    <h2 class="text-3xl md:text-4xl font-light text-brand-navy tracking-tight">Focus Areas</h2>
+  </div>
+
+  <div class="reveal max-w-4xl mx-auto space-y-4">
+
+    <!-- FLAGSHIP: Supporting Underrepresented Communities -->
+    <div class="acc-item open bg-white border-2 border-brand-navy rounded-3xl overflow-hidden shadow-sm">
+      <button onclick="toggleAcc(this)" class="acc-head w-full text-left p-6 md:p-7 flex items-center justify-between gap-4 text-brand-navy transition-colors">
+        <div class="flex items-center gap-4">
+          <span class="text-[9px] font-mono uppercase tracking-widest text-white bg-brand-crimson px-2.5 py-1 rounded-full flex-shrink-0">Flagship Focus</span>
+          <span class="text-base md:text-lg font-semibold">Supporting Minorities &amp; Underrepresented Communities</span>
+        </div>
+        <svg class="acc-chevron flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <div class="acc-panel">
+        <div class="px-6 md:px-7 pb-7">
+          <p class="text-sm text-slate-500 font-light leading-relaxed mb-5">
+            We work to create educational opportunities for individuals and communities that have historically faced barriers to participation. We believe that educational opportunity should be determined by potential &mdash; not circumstance.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Minority Communities</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Rural Populations</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Disadvantaged Learners</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">First-Generation University Students</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Adult Learners Returning to Education</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Refugees and Displaced Learners -->
+    <div class="acc-item bg-white border border-slate-200/70 rounded-3xl overflow-hidden shadow-sm">
+      <button onclick="toggleAcc(this)" class="acc-head w-full text-left p-6 md:p-7 flex items-center justify-between gap-4 text-slate-700 transition-colors">
+        <span class="text-base md:text-lg font-semibold">Refugees &amp; Displaced Learners</span>
+        <svg class="acc-chevron flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <div class="acc-panel">
+        <div class="px-6 md:px-7 pb-7">
+          <p class="text-sm text-slate-500 font-light leading-relaxed">
+            Education is often one of the first casualties of conflict and displacement. We are committed to developing pathways that help displaced learners continue their education, develop skills, and rebuild their futures &mdash; ensuring learning remains accessible regardless of location or circumstance.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Women and Girls -->
+    <div class="acc-item bg-white border border-slate-200/70 rounded-3xl overflow-hidden shadow-sm">
+      <button onclick="toggleAcc(this)" class="acc-head w-full text-left p-6 md:p-7 flex items-center justify-between gap-4 text-slate-700 transition-colors">
+        <span class="text-base md:text-lg font-semibold">Women &amp; Girls</span>
+        <svg class="acc-chevron flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <div class="acc-panel">
+        <div class="px-6 md:px-7 pb-7">
+          <p class="text-sm text-slate-500 font-light leading-relaxed">
+            Educating women and girls is one of the most effective ways to strengthen communities and promote sustainable development. We support initiatives that increase participation, progression, and leadership opportunities for women across education and professional sectors.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pathways to Higher Education -->
+    <div class="acc-item bg-white border border-slate-200/70 rounded-3xl overflow-hidden shadow-sm">
+      <button onclick="toggleAcc(this)" class="acc-head w-full text-left p-6 md:p-7 flex items-center justify-between gap-4 text-slate-700 transition-colors">
+        <span class="text-base md:text-lg font-semibold">Pathways to Higher Education</span>
+        <svg class="acc-chevron flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <div class="acc-panel">
+        <div class="px-6 md:px-7 pb-7">
+          <p class="text-sm text-slate-500 font-light leading-relaxed">
+            Many capable learners are unable to access university education because traditional routes are not available to them. Through Sagson Pathways and our partner network, we develop alternative progression routes that help learners prepare for and access higher education opportunities.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Future Skills and Employability -->
+    <div class="acc-item bg-white border border-slate-200/70 rounded-3xl overflow-hidden shadow-sm">
+      <button onclick="toggleAcc(this)" class="acc-head w-full text-left p-6 md:p-7 flex items-center justify-between gap-4 text-slate-700 transition-colors">
+        <span class="text-base md:text-lg font-semibold">Future Skills &amp; Employability</span>
+        <svg class="acc-chevron flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <div class="acc-panel">
+        <div class="px-6 md:px-7 pb-7">
+          <p class="text-sm text-slate-500 font-light leading-relaxed">
+            Education should prepare individuals not only for examinations but also for life and work. Our programmes focus on developing the skills, knowledge, and competencies required to succeed in a rapidly changing global economy.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 4. EDUCATION WITHOUT BORDERS -->
+<section class="bg-brand-navy text-white">
+  <div class="max-w-7xl mx-auto px-6 md:px-12 py-24 md:py-28">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <span class="text-xs font-bold tracking-widest text-red-400 uppercase block mb-3">Signature Initiative</span>
+      <h2 class="text-3xl md:text-4xl font-light tracking-tight mb-4" style="color:#ffffff !important;">Education Without Borders</h2>
+      <p class="serif-italic text-lg text-blue-100/80">Removing Barriers. Creating Pathways.</p>
+    </div>
+    <p class="reveal text-center text-sm text-blue-100/70 font-light leading-relaxed max-w-2xl mx-auto mb-16">
+      Education Without Borders is our long-term commitment to expanding educational opportunity beyond traditional boundaries.
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="tilt-card reveal bg-white/5 border border-white/10 rounded-2xl p-7 hover:border-red-400/60 transition-colors duration-300">
+        <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center mb-5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11.2A5.8 5.8 0 0012 4a5.8 5.8 0 00-8 6.8C4 17.5 12 22 12 22z"></path></svg>
+        </div>
+        <h4 class="text-sm font-bold text-white mb-2">Access</h4>
+        <p class="text-xs text-blue-100/60 font-light leading-relaxed">Providing opportunities for learners who might otherwise be excluded.</p>
+      </div>
+      <div class="tilt-card reveal bg-white/5 border border-white/10 rounded-2xl p-7 hover:border-red-400/60 transition-colors duration-300">
+        <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center mb-5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5z"></path></svg>
+        </div>
+        <h4 class="text-sm font-bold text-white mb-2">Flexibility</h4>
+        <p class="text-xs text-blue-100/60 font-light leading-relaxed">Creating learning solutions that adapt to diverse circumstances.</p>
+      </div>
+      <div class="tilt-card reveal bg-white/5 border border-white/10 rounded-2xl p-7 hover:border-red-400/60 transition-colors duration-300">
+        <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center mb-5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"></path><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.36.39.98.66 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"></path></svg>
+        </div>
+        <h4 class="text-sm font-bold text-white mb-2">Recognition</h4>
+        <p class="text-xs text-blue-100/60 font-light leading-relaxed">Ensuring learners can access recognised qualifications and progression routes.</p>
+      </div>
+      <div class="tilt-card reveal bg-white/5 border border-white/10 rounded-2xl p-7 hover:border-red-400/60 transition-colors duration-300">
+        <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center mb-5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"></circle><path d="M2 21v-2a4 4 0 014-4h6a4 4 0 014 4v2"></path><path d="M17 3.5a4 4 0 010 7"></path><path d="M22 21v-2a4 4 0 00-3-3.87"></path></svg>
+        </div>
+        <h4 class="text-sm font-bold text-white mb-2">Inclusion</h4>
+        <p class="text-xs text-blue-100/60 font-light leading-relaxed">Supporting diverse communities and promoting equal opportunity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. OUR IMPACT FRAMEWORK (RADIAL SIGNATURE ELEMENT) -->
+<section id="framework" class="max-w-7xl mx-auto px-6 md:px-12 py-24 md:py-32">
+  <div class="text-center max-w-2xl mx-auto mb-4 reveal">
+    <span class="text-xs font-bold tracking-widest text-brand-crimson uppercase block mb-3">The Framework</span>
+    <h2 class="text-3xl md:text-4xl font-light text-brand-navy tracking-tight mb-4">Our Impact Framework</h2>
+    <p class="text-sm text-slate-500 font-light leading-relaxed">Every project and partnership is designed to contribute to one or more of these outcomes. Select a node to explore.</p>
+  </div>
+
+  <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mt-16">
+    <!-- Radial wheel -->
+    <div class="lg:col-span-6 flex justify-center">
+      <div id="wheel" class="relative" style="width:340px; height:340px;">
+        <svg width="340" height="340" viewBox="0 0 340 340" class="absolute inset-0 pointer-events-none">
+          <line id="line-access" class="wheel-line" x1="170" y1="170" x2="170" y2="25" stroke="#C8102E" stroke-width="2"/>
+          <line id="line-progression" class="wheel-line" x1="170" y1="170" x2="307.9" y2="125.2" stroke="#CBD5E1" stroke-width="2"/>
+          <line id="line-skills" class="wheel-line" x1="170" y1="170" x2="255.3" y2="287.3" stroke="#CBD5E1" stroke-width="2"/>
+          <line id="line-institutions" class="wheel-line" x1="170" y1="170" x2="84.7" y2="287.3" stroke="#CBD5E1" stroke-width="2"/>
+          <line id="line-communities" class="wheel-line" x1="170" y1="170" x2="32.1" y2="125.2" stroke="#CBD5E1" stroke-width="2"/>
+        </svg>
+
+        <!-- Center hub -->
+        <div class="absolute w-20 h-20 rounded-full bg-brand-navy text-white flex items-center justify-center text-[11px] font-mono uppercase tracking-wider text-center leading-tight shadow-lg" style="left:170px; top:170px; transform:translate(-50%,-50%);">Impact</div>
+
+        <!-- Nodes -->
+        <button onclick="selectNode(this,'access')" data-line="line-access" class="wheel-node active absolute w-[72px] h-[72px] rounded-full bg-white border-2 border-brand-navy flex items-center justify-center p-2 text-center shadow-sm" style="left:170px; top:25px; transform:translate(-50%,-50%);">
+          <span class="wheel-node-label text-[10px] font-bold text-brand-navy leading-tight">Increased Access</span>
+        </button>
+        <button onclick="selectNode(this,'progression')" data-line="line-progression" class="wheel-node absolute w-[72px] h-[72px] rounded-full bg-white border-2 border-slate-300 flex items-center justify-center p-2 text-center shadow-sm" style="left:307.9px; top:125.2px; transform:translate(-50%,-50%);">
+          <span class="wheel-node-label text-[10px] font-bold text-brand-navy leading-tight">Improved Progression</span>
+        </button>
+        <button onclick="selectNode(this,'skills')" data-line="line-skills" class="wheel-node absolute w-[72px] h-[72px] rounded-full bg-white border-2 border-slate-300 flex items-center justify-center p-2 text-center shadow-sm" style="left:255.3px; top:287.3px; transform:translate(-50%,-50%);">
+          <span class="wheel-node-label text-[10px] font-bold text-brand-navy leading-tight">Enhanced Skills</span>
+        </button>
+        <button onclick="selectNode(this,'institutions')" data-line="line-institutions" class="wheel-node absolute w-[72px] h-[72px] rounded-full bg-white border-2 border-slate-300 flex items-center justify-center p-2 text-center shadow-sm" style="left:84.7px; top:287.3px; transform:translate(-50%,-50%);">
+          <span class="wheel-node-label text-[10px] font-bold text-brand-navy leading-tight">Stronger Institutions</span>
+        </button>
+        <button onclick="selectNode(this,'communities')" data-line="line-communities" class="wheel-node absolute w-[72px] h-[72px] rounded-full bg-white border-2 border-slate-300 flex items-center justify-center p-2 text-center shadow-sm" style="left:32.1px; top:125.2px; transform:translate(-50%,-50%);">
+          <span class="wheel-node-label text-[10px] font-bold text-brand-navy leading-tight">Sustainable Communities</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Description panel -->
+    <div class="lg:col-span-6">
+      <div class="bg-white border border-slate-200/70 rounded-3xl p-8 md:p-10 shadow-sm min-h-[180px] flex flex-col justify-center">
+        <span id="wheel-desc-eyebrow" class="text-xs font-mono uppercase tracking-widest text-brand-crimson block mb-3 font-semibold">Outcome</span>
+        <h3 id="wheel-desc-title" class="text-2xl font-semibold text-brand-navy mb-3">Increased Access</h3>
+        <p id="wheel-desc-text" class="text-sm text-slate-500 font-light leading-relaxed">More learners accessing quality educational opportunities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. HOW WE CREATE IMPACT -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 pb-24 md:pb-32">
+  <div class="mb-14 reveal">
+    <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-3">Our Method</span>
+    <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-brand-navy">How We Create Impact</h2>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300">
+      <span class="text-slate-300 font-mono text-xs font-bold block mb-4">Partnerships</span>
+      <p class="text-xs text-slate-400 font-light leading-relaxed">Working with universities, schools, governments, NGOs, and employers to deliver sustainable educational solutions.</p>
+    </div>
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300">
+      <span class="text-slate-300 font-mono text-xs font-bold block mb-4">Innovation</span>
+      <p class="text-xs text-slate-400 font-light leading-relaxed">Leveraging technology and digital learning to reach wider audiences.</p>
+    </div>
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300">
+      <span class="text-slate-300 font-mono text-xs font-bold block mb-4">Inclusion</span>
+      <p class="text-xs text-slate-400 font-light leading-relaxed">Designing programmes that meet the needs of diverse learners and communities.</p>
+    </div>
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300">
+      <span class="text-slate-300 font-mono text-xs font-bold block mb-4">Quality</span>
+      <p class="text-xs text-slate-400 font-light leading-relaxed">Ensuring all initiatives are aligned with recognised standards and best practices.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. STORIES OF OPPORTUNITY -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 pb-24 md:pb-32 border-t border-slate-200/50 pt-24">
+  <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+    <span class="text-xs font-bold tracking-widest text-brand-crimson uppercase block mb-3">Real Journeys</span>
+    <h2 class="text-3xl md:text-4xl font-light text-brand-navy tracking-tight mb-4">Stories of Opportunity</h2>
+    <p class="text-sm text-slate-500 font-light leading-relaxed">Behind every programme is a learner, educator, institution, or community whose journey has been positively influenced through education. As our impact grows, we will share the stories that demonstrate it.</p>
+  </div>
+
+  <div class="reveal grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
+    <div class="story-card rounded-2xl p-8 flex flex-col items-center text-center gap-3 bg-white/40">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><path d="M14 2v6h6"></path></svg>
+      <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Story Coming Soon</p>
+    </div>
+    <div class="story-card rounded-2xl p-8 flex flex-col items-center text-center gap-3 bg-white/40">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><path d="M14 2v6h6"></path></svg>
+      <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Story Coming Soon</p>
+    </div>
+    <div class="story-card rounded-2xl p-8 flex flex-col items-center text-center gap-3 bg-white/40">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><path d="M14 2v6h6"></path></svg>
+      <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Story Coming Soon</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. LONG-TERM VISION -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 py-24 md:py-32 border-t border-slate-200/50 text-center">
+  <div class="max-w-2xl mx-auto reveal">
+    <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-4">Our Long-Term Vision</span>
+    <p class="serif-italic text-2xl md:text-3xl text-brand-navy leading-relaxed mb-6">
+      To become a recognised leader in educational access, progression, and social mobility &mdash; helping learners overcome barriers and achieve their ambitions.
+    </p>
+    <p class="text-sm text-slate-500 font-light leading-relaxed">
+      Our success will be measured not only by organisational growth, but by the number of lives improved through education.
+    </p>
+  </div>
+</section>
+
+<!-- 9. JOIN THE MISSION / CTA -->
+<section id="join" class="max-w-7xl mx-auto px-6 md:px-12 py-28 text-center border-t border-slate-200/40">
+  <div class="max-w-2xl mx-auto reveal">
+    <span class="text-xs font-mono tracking-widest text-brand-crimson block mb-4 uppercase font-semibold">Join the Mission</span>
+    <h2 class="text-3xl md:text-5xl font-light tracking-tight text-brand-navy mb-6">Education Without Borders.<br><span class="serif-italic font-normal">Opportunity</span> Without Limits.</h2>
+    <p class="text-sm text-slate-500 font-light leading-relaxed mb-8">
+      Whether you are an educational institution, government agency, employer, donor, NGO, or individual supporter, there are many ways to contribute to our mission.
+    </p>
+    <div class="flex flex-wrap justify-center gap-2 mb-10">
+      <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Institution</span>
+      <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Government Agency</span>
+      <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Employer</span>
+      <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Donor</span>
+      <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">NGO</span>
+      <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Individual Supporter</span>
+    </div>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="mailto:Info@qh-uk.com" class="bg-brand-navy text-white text-xs font-semibold tracking-widest uppercase px-10 py-4 rounded-full shadow-md hover:bg-brand-crimson transition-all duration-300 inline-block">
+        Info@qh-uk.com
+      </a>
+      <a href="https://www.qh-uk.com" class="border border-brand-navy text-brand-navy text-xs font-semibold tracking-widest uppercase px-10 py-4 rounded-full hover:bg-brand-navy hover:text-white transition-all duration-300 inline-block">
+        www.qh-uk.com
+      </a>
+    </div>
+  </div>
+</section>
+
+</div>
+
+
+
+<!-- ============ SITE FOOTER ============ -->
+<footer class="bg-brand-navy text-white mt-24 md:mt-32">
+  <div class="w-full px-6 md:px-12 lg:px-20 pt-16 pb-10 grid grid-cols-1 md:grid-cols-12 gap-12">
+    <div class="md:col-span-4">
+      <img src="logo-white.png" alt="Qualifications House UK" class="h-9 w-auto object-contain mb-4">
+      <p class="text-xs text-blue-100/70 font-light leading-relaxed max-w-xs">
+        Building standards. Creating opportunities. Empowering learners, institutions and communities through education, qualifications and progression pathways.
+      </p>
+      <p class="font-mono text-[10px] tracking-widest uppercase text-blue-100/50 mt-5">
+        Education Without Borders &middot; Opportunity Without Limits
+      </p>
+    </div>
+    <div class="md:col-span-2 md:col-start-6">
+      <span class="text-[10px] font-mono uppercase tracking-widest text-blue-100/50 block mb-4">Explore</span>
+      <ul class="space-y-2.5 text-xs text-blue-100/80 font-medium">
+        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">Our Brands</a></li>
+        <li><a href="impact.html" class="hover:text-white transition-colors">Impact</a></li>
+        <li><a href="insights.html" class="hover:text-white transition-colors">Insights</a></li>
+        <li><a href="partnership.html" class="hover:text-white transition-colors">Partnership</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-3">
+      <span class="text-[10px] font-mono uppercase tracking-widest text-blue-100/50 block mb-4">Our Brands</span>
+      <ul class="space-y-2.5 text-xs text-blue-100/80 font-medium">
+        <li><a href="brand.html" class="hover:text-white transition-colors">Sagson English</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">Sagson Global</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">Sagson Education Portal</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">SmartRead by Sagson</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">Sagson Pathways</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">Sagson Professional</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-3">
+      <span class="text-[10px] font-mono uppercase tracking-widest text-blue-100/50 block mb-4">Contact</span>
+      <ul class="space-y-2.5 text-xs text-blue-100/80 font-medium">
+        <li><a href="mailto:Info@qh-uk.com" class="hover:text-white transition-colors">Info@qh-uk.com</a></li>
+        <li><a href="https://www.qh-uk.com" class="hover:text-white transition-colors">www.qh-uk.com</a></li>
+        <li class="text-blue-100/60 font-normal pt-1">United Kingdom</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="w-full px-6 md:px-12 lg:px-20 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-[11px] text-blue-100/50 font-light">&copy; <span id="qh-year"></span> Qualifications House UK. All rights reserved.</p>
+      <p class="text-[11px] text-blue-100/50 font-light">Building Standards. Creating Opportunities.</p>
+    </div>
+  </div>
+</footer>
+<script>
+  var qhYear = document.getElementById('qh-year');
+  if (qhYear) { qhYear.textContent = new Date().getFullYear(); }
+</script>
+
+<script>
+  // Scroll progress
+  const progressBar = document.getElementById('progress-bar');
+  function updateProgress() {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progressBar.style.width = scrolled + '%';
+  }
+  document.addEventListener('scroll', updateProgress, { passive: true });
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), (entry.target.dataset.delay || 0));
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach((el, i) => {
+    el.dataset.delay = (i % 4) * 70;
+    revealObserver.observe(el);
+  });
+
+  // Tilt cards
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const rx = ((y / r.height) - 0.5) * -8;
+      const ry = ((x / r.width) - 0.5) * 8;
+      card.style.transform = `perspective(600px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(600px) rotateX(0) rotateY(0) translateY(0)';
+    });
+  });
+
+  // Accordion
+  function toggleAcc(buttonEl) {
+    const item = buttonEl.closest('.acc-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Radial impact wheel
+  const wheelData = {
+    access: { title: 'Increased Access', text: 'More learners accessing quality educational opportunities.' },
+    progression: { title: 'Improved Progression', text: 'More learners successfully transitioning into higher education or employment.' },
+    skills: { title: 'Enhanced Skills', text: 'Improved academic, professional, and life skills.' },
+    institutions: { title: 'Stronger Institutions', text: 'Better equipped schools, universities, and organisations.' },
+    communities: { title: 'Sustainable Communities', text: 'Long-term social and economic benefits generated through education.' },
+  };
+  function selectNode(buttonEl, key) {
+    document.querySelectorAll('.wheel-node').forEach(n => {
+      n.classList.remove('active');
+      n.classList.remove('border-brand-navy');
+      n.classList.add('border-slate-300');
+    });
+    buttonEl.classList.add('active');
+    buttonEl.classList.remove('border-slate-300');
+
+    document.querySelectorAll('.wheel-line').forEach(l => l.setAttribute('stroke', '#CBD5E1'));
+    const line = document.getElementById(buttonEl.dataset.line);
+    if (line) line.setAttribute('stroke', '#C8102E');
+
+    document.getElementById('wheel-desc-title').textContent = wheelData[key].title;
+    document.getElementById('wheel-desc-text').textContent = wheelData[key].text;
+  }
+</script>

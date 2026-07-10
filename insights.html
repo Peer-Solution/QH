@@ -1,0 +1,616 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          serif: ['"Playfair Display"', 'serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+        colors: {
+          brand: {
+            navy: '#012169',
+            crimson: '#C8102E',
+            slate: '#0F172A',
+            cream: '#F8FAFC'
+          }
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { background-color: #FAF9F6; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  .serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
+  .blur-glow { filter: blur(120px); opacity: 0.35; }
+
+  #progress-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, #012169, #C8102E); z-index: 100; transition: width 0.1s ease-out; }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .tilt-card { transition: transform 0.15s ease-out, box-shadow 0.3s ease; transform-style: preserve-3d; will-change: transform; }
+
+  .filter-chip { transition: all 0.3s cubic-bezier(0.16,1,0.3,1); cursor: pointer; }
+  .filter-chip.active { background-color: #012169 !important; color: #fff !important; border-color: #012169 !important; }
+
+  .article-card { transition: opacity 0.4s ease, transform 0.4s ease; }
+  .article-card.hidden-card { display: none; }
+
+  ::selection { background: #C8102E; color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { transition: none !important; opacity: 1 !important; transform: none !important; }
+  }
+
+  /* Force white headings inside dark-background blocks so the theme's own
+     heading color rules (e.g. Astra) can never override it */
+  .bg-brand-navy h1, .bg-brand-navy h2, .bg-brand-navy h3, .bg-brand-navy h4, .bg-brand-navy h5, .bg-brand-navy h6,
+  .bg-slate-900 h1, .bg-slate-900 h2, .bg-slate-900 h3, .bg-slate-900 h4, .bg-slate-900 h5, .bg-slate-900 h6 {
+    color: #fff !important;
+  }
+</style>
+
+<div id="progress-bar"></div>
+
+<!-- ============ SITE HEADER ============ -->
+<header class="sticky top-0 z-50 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-slate-200/60">
+  <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center shrink-0">
+      <img src="logo.png" alt="Qualifications House UK" class="h-9 md:h-10 w-auto object-contain">
+    </a>
+    <nav class="hidden lg:flex items-center gap-9 text-xs font-semibold tracking-widest uppercase">
+      <a href="index.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">Home</a>
+      <a href="about.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">About</a>
+      <a href="brand.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">Our Brands</a>
+      <a href="impact.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">Impact</a>
+      <a href="insights.html" class="hover:text-brand-crimson transition-colors duration-300 text-brand-crimson">Insights</a>
+      <a href="partnership.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">Partnership</a>
+      <a href="contact.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="mailto:Info@qh-uk.com" class="hidden md:inline-flex bg-brand-navy text-white text-[11px] font-semibold tracking-widest uppercase px-6 py-3 rounded-full hover:bg-brand-crimson transition-all duration-300">Get in Touch</a>
+      <button id="qh-menu-btn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 text-brand-navy" aria-label="Toggle menu">
+        <svg id="qh-menu-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg id="qh-menu-icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="qh-mobile-menu" class="hidden lg:hidden border-t border-slate-200/60 bg-[#FAF9F6]">
+    <nav class="flex flex-col px-6 py-4 gap-1 text-sm font-semibold tracking-wide">
+      <a href="index.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">Home</a>
+      <a href="about.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">About</a>
+      <a href="brand.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">Our Brands</a>
+      <a href="impact.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">Impact</a>
+      <a href="insights.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-brand-crimson">Insights</a>
+      <a href="partnership.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">Partnership</a>
+      <a href="contact.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">Contact</a>
+      <a href="mailto:Info@qh-uk.com" class="mt-3 text-center bg-brand-navy text-white text-xs font-semibold tracking-widest uppercase px-6 py-3 rounded-full">Get in Touch</a>
+    </nav>
+  </div>
+</header>
+<script>
+  (function () {
+    var btn = document.getElementById('qh-menu-btn');
+    var menu = document.getElementById('qh-mobile-menu');
+    var iconOpen = document.getElementById('qh-menu-icon-open');
+    var iconClose = document.getElementById('qh-menu-icon-close');
+    if (btn && menu) {
+      btn.addEventListener('click', function () {
+        menu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
+      });
+    }
+  })();
+</script>
+
+
+<div class="fixed top-0 left-1/4 w-[500px] h-[500px] bg-blue-100 rounded-full blur-glow pointer-events-none -z-10"></div>
+<div class="fixed top-[1800px] right-0 w-[600px] h-[600px] bg-red-50 rounded-full blur-glow pointer-events-none -z-10"></div>
+<div class="fixed top-[3900px] left-0 w-[500px] h-[500px] bg-blue-50 rounded-full blur-glow pointer-events-none -z-10"></div>
+
+<!-- 1. HERO -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 pt-24 pb-16 md:pt-32 md:pb-20">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+    <div class="lg:col-span-9">
+      <span class="text-xs font-bold tracking-widest text-brand-crimson uppercase mb-6 block">Insights Hub</span>
+      <h1 class="text-4xl md:text-7xl font-light tracking-tight text-brand-navy leading-[1.08] mb-8">
+        Ideas. <span class="serif-italic font-normal text-brand-slate">Research.</span><br>Innovation.
+      </h1>
+    </div>
+    <div class="lg:col-span-3 lg:pt-16 border-t lg:border-t-0 lg:border-l border-slate-300/60 pt-8 lg:pl-8">
+      <p class="text-sm text-slate-500 font-normal leading-relaxed">
+        A space where Qualifications House UK shares knowledge, expertise, and perspectives on the future of education, skills, qualifications, and social mobility.
+      </p>
+    </div>
+  </div>
+  <p class="reveal max-w-3xl text-sm text-slate-500 font-light leading-relaxed mt-10">
+    Through research, thought leadership, case studies, and practical guidance, we aim to support learners, educators, institutions, policymakers, and employers in navigating an evolving educational landscape.
+  </p>
+  <div class="w-full h-[1px] bg-gradient-to-r from-slate-200 via-slate-200 to-transparent mt-14 md:mt-20"></div>
+</section>
+
+<!-- 2. WHY INSIGHTS MATTER -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 pb-24 md:pb-32">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+    <div class="lg:col-span-5 lg:sticky lg:top-32 reveal">
+      <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-3">The Case for Insight</span>
+      <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-brand-navy mb-6">Why Insights Matter</h2>
+      <p class="text-sm text-slate-500 font-light leading-relaxed">
+        Education is changing rapidly. Our Insights Hub provides a space to explore these developments and their implications for learners and institutions worldwide.
+      </p>
+      <p class="text-sm text-slate-500 font-light leading-relaxed mt-4">
+        As an organisation committed to educational transformation, we believe that sharing ideas and evidence is essential to driving meaningful change.
+      </p>
+    </div>
+    <div class="lg:col-span-7">
+      <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-5 reveal">Forces Reshaping Education</span>
+      <div class="flex flex-wrap gap-3 reveal">
+        <span class="text-sm font-medium text-brand-navy bg-white border border-slate-200 px-5 py-3 rounded-full shadow-sm">Technology</span>
+        <span class="text-sm font-medium text-brand-navy bg-white border border-slate-200 px-5 py-3 rounded-full shadow-sm">Artificial Intelligence</span>
+        <span class="text-sm font-medium text-brand-navy bg-white border border-slate-200 px-5 py-3 rounded-full shadow-sm">Workforce Transformation</span>
+        <span class="text-sm font-medium text-brand-navy bg-white border border-slate-200 px-5 py-3 rounded-full shadow-sm">Global Mobility</span>
+        <span class="text-sm font-medium text-brand-navy bg-white border border-slate-200 px-5 py-3 rounded-full shadow-sm">Qualification Reform</span>
+        <span class="text-sm font-medium text-brand-navy bg-white border border-slate-200 px-5 py-3 rounded-full shadow-sm">Changing Learner Expectations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. FEATURED CATEGORIES -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 pb-24 md:pb-32">
+  <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+    <span class="text-xs font-bold tracking-widest text-brand-crimson uppercase block mb-3">Explore by Topic</span>
+    <h2 class="text-3xl md:text-4xl font-light text-brand-navy tracking-tight">Featured Categories</h2>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-3xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300">
+      <div class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center mb-5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#012169" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 4 2 10l10 6 10-6z"></path><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"></path></svg>
+      </div>
+      <h3 class="text-base font-bold text-brand-navy mb-2">Higher Education</h3>
+      <p class="text-xs text-slate-500 font-light leading-relaxed mb-4">Exploring trends, challenges, and opportunities in universities and higher education systems.</p>
+      <div class="flex flex-wrap gap-1.5">
+        <span class="text-[10px] font-medium text-brand-navy bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">Internationalisation</span>
+        <span class="text-[10px] font-medium text-brand-navy bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">Student Success</span>
+        <span class="text-[10px] font-medium text-brand-navy bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">Graduate Employability</span>
+        <span class="text-[10px] font-medium text-brand-navy bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">Academic Partnerships</span>
+        <span class="text-[10px] font-medium text-brand-navy bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">Access &amp; Participation</span>
+        <span class="text-[10px] font-medium text-brand-navy bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">Alternative Pathways</span>
+      </div>
+    </div>
+
+    <div class="reveal bg-brand-navy text-white rounded-3xl p-7 shadow-md">
+      <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center mb-5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><path d="M9 14l-2 8 5-3 5 3-2-8"></path></svg>
+      </div>
+      <h3 class="text-base font-bold text-white mb-2">Qualifications &amp; Recognition</h3>
+      <p class="text-xs text-blue-100/70 font-light leading-relaxed mb-4">Understanding qualifications, progression routes, and international recognition frameworks.</p>
+      <div class="flex flex-wrap gap-1.5">
+        <span class="text-[10px] font-medium text-white bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">Qualification Recognition</span>
+        <span class="text-[10px] font-medium text-white bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">Credential Evaluation</span>
+        <span class="text-[10px] font-medium text-white bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">Progression Pathways</span>
+        <span class="text-[10px] font-medium text-white bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">Global Qualification Trends</span>
+        <span class="text-[10px] font-medium text-white bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">Skills Recognition</span>
+      </div>
+    </div>
+
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-3xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300">
+      <div class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center mb-5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#012169" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M9 9h6v6H9z"></path><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"></path></svg>
+      </div>
+      <h3 class="text-base font-bold text-brand-navy mb-2">Education Technology</h3>
+      <p class="text-xs text-slate-500 font-light leading-relaxed mb-4">Examining the role of technology in improving educational access and outcomes.</p>
+      <div class="flex flex-wrap gap-1.5">
+        <span class="text-[10px] font-medium text-brand-navy bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">Digital Learning</span>
+        <span class="text-[10px] font-medium text-brand-navy bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">Artificial Intelligence</span>
+        <span class="text-[10px] font-medium text-brand-navy bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">Online Assessment</span>
+        <span class="text-[10px] font-medium text-brand-navy bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">Learning Platforms</span>
+        <span class="text-[10px] font-medium text-brand-navy bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">Educational Innovation</span>
+      </div>
+    </div>
+
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-3xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300">
+      <div class="w-11 h-11 rounded-xl bg-red-50 flex items-center justify-center mb-5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path></svg>
+      </div>
+      <h3 class="text-base font-bold text-brand-navy mb-2">English Language &amp; Communication</h3>
+      <p class="text-xs text-slate-500 font-light leading-relaxed mb-4">Supporting effective communication and language development in education and the workplace.</p>
+      <div class="flex flex-wrap gap-1.5">
+        <span class="text-[10px] font-medium text-brand-navy bg-red-50 border border-red-100 px-2.5 py-1 rounded-full">English Language Learning</span>
+        <span class="text-[10px] font-medium text-brand-navy bg-red-50 border border-red-100 px-2.5 py-1 rounded-full">Teacher Development</span>
+        <span class="text-[10px] font-medium text-brand-navy bg-red-50 border border-red-100 px-2.5 py-1 rounded-full">Assessment &amp; Certification</span>
+        <span class="text-[10px] font-medium text-brand-navy bg-red-50 border border-red-100 px-2.5 py-1 rounded-full">Academic Communication</span>
+        <span class="text-[10px] font-medium text-brand-navy bg-red-50 border border-red-100 px-2.5 py-1 rounded-full">Workplace Communication</span>
+      </div>
+    </div>
+
+    <div class="reveal bg-slate-900 text-white rounded-3xl p-7 shadow-md">
+      <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center mb-5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path></svg>
+      </div>
+      <h3 class="text-base font-bold text-white mb-2">Skills &amp; Employability</h3>
+      <p class="text-xs text-slate-400 font-light leading-relaxed mb-4">Preparing learners and professionals for future workforce demands.</p>
+      <div class="flex flex-wrap gap-1.5">
+        <span class="text-[10px] font-medium text-white bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">Future Skills</span>
+        <span class="text-[10px] font-medium text-white bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">Professional Development</span>
+        <span class="text-[10px] font-medium text-white bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">Leadership</span>
+        <span class="text-[10px] font-medium text-white bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">Workforce Readiness</span>
+        <span class="text-[10px] font-medium text-white bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">Lifelong Learning</span>
+      </div>
+    </div>
+
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-3xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300">
+      <div class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center mb-5">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#012169" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"></circle><path d="M2 21v-2a4 4 0 014-4h6a4 4 0 014 4v2"></path><path d="M17 3.5a4 4 0 010 7"></path><path d="M22 21v-2a4 4 0 00-3-3.87"></path></svg>
+      </div>
+      <h3 class="text-base font-bold text-brand-navy mb-2">Social Impact &amp; Inclusion</h3>
+      <p class="text-xs text-slate-500 font-light leading-relaxed mb-4">Exploring how education can contribute to social mobility and community development.</p>
+      <div class="flex flex-wrap gap-1.5">
+        <span class="text-[10px] font-medium text-brand-navy bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">Educational Access</span>
+        <span class="text-[10px] font-medium text-brand-navy bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">Equity &amp; Inclusion</span>
+        <span class="text-[10px] font-medium text-brand-navy bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">Refugee Education</span>
+        <span class="text-[10px] font-medium text-brand-navy bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">Community Development</span>
+        <span class="text-[10px] font-medium text-brand-navy bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full">Supporting Underrepresented Groups</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. FEATURED PUBLICATIONS -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 pb-24 md:pb-32">
+  <div class="mb-14 reveal">
+    <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-3">Formats</span>
+    <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-brand-navy">Featured Publications</h2>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-6 shadow-sm hover:border-brand-navy transition-colors duration-300 flex flex-col gap-3">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#012169" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>
+      <h4 class="text-xs font-bold text-brand-navy leading-tight">Research Papers</h4>
+      <p class="text-[11px] text-slate-400 font-light leading-relaxed">Evidence-based analysis and educational research.</p>
+    </div>
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-6 shadow-sm hover:border-brand-navy transition-colors duration-300 flex flex-col gap-3">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#012169" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><path d="M14 2v6h6"></path><line x1="9" y1="13" x2="15" y2="13"></line><line x1="9" y1="17" x2="15" y2="17"></line></svg>
+      <h4 class="text-xs font-bold text-brand-navy leading-tight">White Papers</h4>
+      <p class="text-[11px] text-slate-400 font-light leading-relaxed">Strategic insights on emerging educational challenges.</p>
+    </div>
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-6 shadow-sm hover:border-brand-navy transition-colors duration-300 flex flex-col gap-3">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#012169" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path></svg>
+      <h4 class="text-xs font-bold text-brand-navy leading-tight">Policy Briefs</h4>
+      <p class="text-[11px] text-slate-400 font-light leading-relaxed">Practical recommendations for institutions &amp; governments.</p>
+    </div>
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-6 shadow-sm hover:border-brand-navy transition-colors duration-300 flex flex-col gap-3">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#012169" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <h4 class="text-xs font-bold text-brand-navy leading-tight">Case Studies</h4>
+      <p class="text-[11px] text-slate-400 font-light leading-relaxed">Examples of successful partnerships &amp; learner journeys.</p>
+    </div>
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-6 shadow-sm hover:border-brand-navy transition-colors duration-300 flex flex-col gap-3">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#012169" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"></path></svg>
+      <h4 class="text-xs font-bold text-brand-navy leading-tight">Reports</h4>
+      <p class="text-[11px] text-slate-400 font-light leading-relaxed">Sector trends, market analysis, and developments.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. THOUGHT LEADERSHIP -->
+<section class="bg-brand-navy text-white">
+  <div class="max-w-7xl mx-auto px-6 md:px-12 py-20 md:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5 reveal">
+        <span class="text-xs font-mono uppercase tracking-widest text-red-400 block mb-3 font-semibold">Expert Perspectives</span>
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-white mb-4">Thought Leadership</h2>
+        <p class="text-sm text-blue-100/70 font-light leading-relaxed">
+          Our team and partners contribute expert perspectives on key issues affecting education today.
+        </p>
+      </div>
+      <div class="lg:col-span-7 reveal">
+        <span class="text-xs font-mono uppercase tracking-widest text-blue-200/50 block mb-4">Areas of Expertise</span>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="text-xs font-medium text-white bg-white/10 border border-white/15 px-4 py-2 rounded-full">Higher Education Strategy</span>
+          <span class="text-xs font-medium text-white bg-white/10 border border-white/15 px-4 py-2 rounded-full">Qualification Recognition</span>
+          <span class="text-xs font-medium text-white bg-white/10 border border-white/15 px-4 py-2 rounded-full">Educational Assessment</span>
+          <span class="text-xs font-medium text-white bg-white/10 border border-white/15 px-4 py-2 rounded-full">Workforce Development</span>
+          <span class="text-xs font-medium text-white bg-white/10 border border-white/15 px-4 py-2 rounded-full">English Language Education</span>
+          <span class="text-xs font-medium text-white bg-white/10 border border-white/15 px-4 py-2 rounded-full">Digital Learning</span>
+          <span class="text-xs font-medium text-white bg-white/10 border border-white/15 px-4 py-2 rounded-full">Social Mobility &amp; Access</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FROM THE SAGSON NETWORK -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 py-24 md:py-32">
+  <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+    <span class="text-xs font-bold tracking-widest text-brand-crimson uppercase block mb-3">Across the Ecosystem</span>
+    <h2 class="text-3xl md:text-4xl font-light text-brand-navy tracking-tight">From the Sagson Network</h2>
+    <p class="text-sm text-slate-500 font-light leading-relaxed mt-4">The Insights Hub also showcases developments and innovations across our six specialist brands.</p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-6 shadow-sm hover:border-brand-navy transition-colors duration-300 flex items-start gap-4">
+      <div class="w-10 h-10 rounded-lg bg-brand-navy flex items-center justify-center flex-shrink-0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+      </div>
+      <div><h4 class="text-sm font-bold text-brand-navy mb-1">SEP</h4><p class="text-xs text-slate-500 font-light leading-relaxed">Digital learning, tutoring, and accredited learning opportunities.</p></div>
+    </div>
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-6 shadow-sm hover:border-brand-navy transition-colors duration-300 flex items-start gap-4">
+      <div class="w-10 h-10 rounded-lg bg-brand-navy flex items-center justify-center flex-shrink-0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>
+      </div>
+      <div><h4 class="text-sm font-bold text-brand-navy mb-1">Sagson Pathways</h4><p class="text-xs text-slate-500 font-light leading-relaxed">Access and progression into higher education.</p></div>
+    </div>
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-6 shadow-sm hover:border-brand-navy transition-colors duration-300 flex items-start gap-4">
+      <div class="w-10 h-10 rounded-lg bg-brand-navy flex items-center justify-center flex-shrink-0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 010 18 14 14 0 010-18z"></path></svg>
+      </div>
+      <div><h4 class="text-sm font-bold text-brand-navy mb-1">Sagson Global</h4><p class="text-xs text-slate-500 font-light leading-relaxed">International education and recognition.</p></div>
+    </div>
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-6 shadow-sm hover:border-brand-navy transition-colors duration-300 flex items-start gap-4">
+      <div class="w-10 h-10 rounded-lg bg-brand-navy flex items-center justify-center flex-shrink-0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>
+      </div>
+      <div><h4 class="text-sm font-bold text-brand-navy mb-1">SmartRead</h4><p class="text-xs text-slate-500 font-light leading-relaxed">Knowledge resources and academic content.</p></div>
+    </div>
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-6 shadow-sm hover:border-brand-navy transition-colors duration-300 flex items-start gap-4">
+      <div class="w-10 h-10 rounded-lg bg-brand-navy flex items-center justify-center flex-shrink-0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"></path></svg>
+      </div>
+      <div><h4 class="text-sm font-bold text-brand-navy mb-1">Sagson English</h4><p class="text-xs text-slate-500 font-light leading-relaxed">Language learning and teacher development.</p></div>
+    </div>
+    <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-6 shadow-sm hover:border-brand-navy transition-colors duration-300 flex items-start gap-4">
+      <div class="w-10 h-10 rounded-lg bg-brand-navy flex items-center justify-center flex-shrink-0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"></path></svg>
+      </div>
+      <div><h4 class="text-sm font-bold text-brand-navy mb-1">Sagson Professional</h4><p class="text-xs text-slate-500 font-light leading-relaxed">Skills development and workforce readiness.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. RESEARCH AND COLLABORATION -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 pb-24 md:pb-32">
+  <div class="reveal bg-white border border-slate-200/70 rounded-3xl p-10 md:p-14 shadow-sm text-center max-w-4xl mx-auto">
+    <span class="text-xs font-mono uppercase tracking-widest text-brand-crimson block mb-3 font-semibold">Research &amp; Collaboration</span>
+    <p class="text-lg md:text-xl font-light text-slate-600 leading-relaxed mb-8">
+      We actively encourage collaboration, and welcome opportunities to contribute to research projects, publications, and educational initiatives that advance understanding and create positive impact.
+    </p>
+    <div class="flex flex-wrap justify-center gap-2.5">
+      <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Universities</span>
+      <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Researchers</span>
+      <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Schools</span>
+      <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Government Agencies</span>
+      <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">NGOs</span>
+      <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Industry Partners</span>
+    </div>
+  </div>
+</section>
+
+<!-- 8. LATEST INSIGHTS (INTERACTIVE FILTER — SIGNATURE ELEMENT) -->
+<section id="latest" class="max-w-7xl mx-auto px-6 md:px-12 pb-24 md:pb-32 border-t border-slate-200/50 pt-24">
+  <div class="text-center max-w-2xl mx-auto mb-4 reveal">
+    <span class="text-xs font-bold tracking-widest text-brand-crimson uppercase block mb-3">The Index</span>
+    <h2 class="text-3xl md:text-4xl font-light text-brand-navy tracking-tight mb-4">Latest Insights</h2>
+    <p class="text-sm text-slate-500 font-light leading-relaxed">Filter by category to preview what's coming to the Insights Hub.</p>
+  </div>
+
+  <div class="reveal flex flex-wrap justify-center gap-2.5 my-12">
+    <span onclick="filterInsights('all', this)" class="filter-chip active text-xs font-semibold text-white bg-brand-navy border border-brand-navy px-5 py-2.5 rounded-full">All</span>
+    <span onclick="filterInsights('Higher Education', this)" class="filter-chip text-xs font-semibold text-brand-navy bg-white border border-slate-200 px-5 py-2.5 rounded-full">Higher Education</span>
+    <span onclick="filterInsights('Qualifications', this)" class="filter-chip text-xs font-semibold text-brand-navy bg-white border border-slate-200 px-5 py-2.5 rounded-full">Qualifications &amp; Recognition</span>
+    <span onclick="filterInsights('EdTech', this)" class="filter-chip text-xs font-semibold text-brand-navy bg-white border border-slate-200 px-5 py-2.5 rounded-full">Education Technology</span>
+    <span onclick="filterInsights('English', this)" class="filter-chip text-xs font-semibold text-brand-navy bg-white border border-slate-200 px-5 py-2.5 rounded-full">English &amp; Communication</span>
+    <span onclick="filterInsights('Skills', this)" class="filter-chip text-xs font-semibold text-brand-navy bg-white border border-slate-200 px-5 py-2.5 rounded-full">Skills &amp; Employability</span>
+    <span onclick="filterInsights('Social', this)" class="filter-chip text-xs font-semibold text-brand-navy bg-white border border-slate-200 px-5 py-2.5 rounded-full">Social Impact</span>
+  </div>
+
+  <div id="insights-grid" class="reveal grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div class="article-card tilt-card bg-white border border-slate-200/70 rounded-2xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300" data-category="Qualifications">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-brand-crimson font-semibold">Qualifications &amp; Recognition</span>
+        <span class="text-[9px] font-mono uppercase tracking-widest text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">Coming Soon</span>
+      </div>
+      <h4 class="text-base font-semibold text-brand-navy leading-snug">The Future of Qualification Recognition in a Globalised World</h4>
+    </div>
+    <div class="article-card tilt-card bg-white border border-slate-200/70 rounded-2xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300" data-category="Higher Education">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-brand-crimson font-semibold">Higher Education</span>
+        <span class="text-[9px] font-mono uppercase tracking-widest text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">Coming Soon</span>
+      </div>
+      <h4 class="text-base font-semibold text-brand-navy leading-snug">Why Alternative Pathways Matter in Higher Education</h4>
+    </div>
+    <div class="article-card tilt-card bg-white border border-slate-200/70 rounded-2xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300" data-category="Social">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-brand-crimson font-semibold">Social Impact</span>
+        <span class="text-[9px] font-mono uppercase tracking-widest text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">Coming Soon</span>
+      </div>
+      <h4 class="text-base font-semibold text-brand-navy leading-snug">Supporting Refugee Learners Through Flexible Education Models</h4>
+    </div>
+    <div class="article-card tilt-card bg-white border border-slate-200/70 rounded-2xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300" data-category="EdTech">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-brand-crimson font-semibold">Education Technology</span>
+        <span class="text-[9px] font-mono uppercase tracking-widest text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">Coming Soon</span>
+      </div>
+      <h4 class="text-base font-semibold text-brand-navy leading-snug">AI and the Future of Learning: Opportunities and Challenges</h4>
+    </div>
+    <div class="article-card tilt-card bg-white border border-slate-200/70 rounded-2xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300" data-category="Skills">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-brand-crimson font-semibold">Skills &amp; Employability</span>
+        <span class="text-[9px] font-mono uppercase tracking-widest text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">Coming Soon</span>
+      </div>
+      <h4 class="text-base font-semibold text-brand-navy leading-snug">Building Workforce Skills for the Digital Economy</h4>
+    </div>
+    <div class="article-card tilt-card bg-white border border-slate-200/70 rounded-2xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300" data-category="English">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-brand-crimson font-semibold">English &amp; Communication</span>
+        <span class="text-[9px] font-mono uppercase tracking-widest text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">Coming Soon</span>
+      </div>
+      <h4 class="text-base font-semibold text-brand-navy leading-snug">The Role of English Language Skills in Global Mobility</h4>
+    </div>
+    <div class="article-card tilt-card bg-white border border-slate-200/70 rounded-2xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300 md:col-span-2" data-category="Social">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-brand-crimson font-semibold">Social Impact</span>
+        <span class="text-[9px] font-mono uppercase tracking-widest text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">Coming Soon</span>
+      </div>
+      <h4 class="text-base font-semibold text-brand-navy leading-snug">Education Without Borders: Expanding Access Through Technology</h4>
+    </div>
+  </div>
+</section>
+
+<!-- 9. CLOSING -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 py-24 md:py-32 border-t border-slate-200/50">
+  <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+    <span class="text-xs font-bold tracking-widest text-brand-crimson uppercase block mb-3">Our Belief</span>
+    <h2 class="text-3xl md:text-4xl font-light text-brand-navy tracking-tight mb-6">Knowledge That Creates Opportunity</h2>
+    <p class="text-sm text-slate-500 font-light leading-relaxed">
+      At Qualifications House UK, we believe that sharing knowledge is as important as delivering programmes. By combining expertise, research, and practical experience, we aim to contribute to a more inclusive, innovative, and opportunity-driven education sector.
+    </p>
+  </div>
+
+  <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-4 max-w-3xl mx-auto">
+    <div class="flex flex-col items-center text-center flex-1">
+      <div class="w-14 h-14 rounded-full bg-brand-navy text-white flex items-center justify-center font-serif italic text-lg mb-3">01</div>
+      <p class="text-sm font-bold text-brand-navy">Explore.</p>
+    </div>
+    <div class="hidden sm:block w-16 h-[1px] bg-slate-300 flex-shrink-0"></div>
+    <div class="block sm:hidden w-[1px] h-8 bg-slate-300"></div>
+    <div class="flex flex-col items-center text-center flex-1">
+      <div class="w-14 h-14 rounded-full bg-brand-crimson text-white flex items-center justify-center font-serif italic text-lg mb-3">02</div>
+      <p class="text-sm font-bold text-brand-navy">Learn.</p>
+    </div>
+    <div class="hidden sm:block w-16 h-[1px] bg-slate-300 flex-shrink-0"></div>
+    <div class="block sm:hidden w-[1px] h-8 bg-slate-300"></div>
+    <div class="flex flex-col items-center text-center flex-1">
+      <div class="w-14 h-14 rounded-full bg-brand-navy text-white flex items-center justify-center font-serif italic text-lg mb-3">03</div>
+      <p class="text-sm font-bold text-brand-navy">Lead.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="connect" class="max-w-7xl mx-auto px-6 md:px-12 py-28 text-center border-t border-slate-200/40">
+  <div class="max-w-2xl mx-auto reveal">
+    <span class="text-xs font-mono tracking-widest text-brand-crimson block mb-4 uppercase font-semibold">Contribute</span>
+    <h2 class="text-3xl md:text-5xl font-light tracking-tight text-brand-navy mb-6">Have an Insight Worth Sharing?</h2>
+    <p class="text-sm text-slate-500 font-light leading-relaxed mb-10">
+      We welcome collaboration with universities, researchers, schools, government agencies, NGOs, and industry partners on research and publications.
+    </p>
+    <a href="mailto:Info@qh-uk.com" class="bg-brand-navy text-white text-xs font-semibold tracking-widest uppercase px-10 py-4 rounded-full shadow-md hover:bg-brand-crimson transition-all duration-300 inline-block">
+      Contact Info@qh-uk.com
+    </a>
+  </div>
+</section>
+
+
+<!-- ============ SITE FOOTER ============ -->
+<footer class="bg-brand-navy text-white mt-24 md:mt-32">
+  <div class="w-full px-6 md:px-12 lg:px-20 pt-16 pb-10 grid grid-cols-1 md:grid-cols-12 gap-12">
+    <div class="md:col-span-4">
+      <img src="logo-white.png" alt="Qualifications House UK" class="h-9 w-auto object-contain mb-4">
+      <p class="text-xs text-blue-100/70 font-light leading-relaxed max-w-xs">
+        Building standards. Creating opportunities. Empowering learners, institutions and communities through education, qualifications and progression pathways.
+      </p>
+      <p class="font-mono text-[10px] tracking-widest uppercase text-blue-100/50 mt-5">
+        Education Without Borders &middot; Opportunity Without Limits
+      </p>
+    </div>
+    <div class="md:col-span-2 md:col-start-6">
+      <span class="text-[10px] font-mono uppercase tracking-widest text-blue-100/50 block mb-4">Explore</span>
+      <ul class="space-y-2.5 text-xs text-blue-100/80 font-medium">
+        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">Our Brands</a></li>
+        <li><a href="impact.html" class="hover:text-white transition-colors">Impact</a></li>
+        <li><a href="insights.html" class="hover:text-white transition-colors">Insights</a></li>
+        <li><a href="partnership.html" class="hover:text-white transition-colors">Partnership</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-3">
+      <span class="text-[10px] font-mono uppercase tracking-widest text-blue-100/50 block mb-4">Our Brands</span>
+      <ul class="space-y-2.5 text-xs text-blue-100/80 font-medium">
+        <li><a href="brand.html" class="hover:text-white transition-colors">Sagson English</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">Sagson Global</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">Sagson Education Portal</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">SmartRead by Sagson</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">Sagson Pathways</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">Sagson Professional</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-3">
+      <span class="text-[10px] font-mono uppercase tracking-widest text-blue-100/50 block mb-4">Contact</span>
+      <ul class="space-y-2.5 text-xs text-blue-100/80 font-medium">
+        <li><a href="mailto:Info@qh-uk.com" class="hover:text-white transition-colors">Info@qh-uk.com</a></li>
+        <li><a href="https://www.qh-uk.com" class="hover:text-white transition-colors">www.qh-uk.com</a></li>
+        <li class="text-blue-100/60 font-normal pt-1">United Kingdom</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="w-full px-6 md:px-12 lg:px-20 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-[11px] text-blue-100/50 font-light">&copy; <span id="qh-year"></span> Qualifications House UK. All rights reserved.</p>
+      <p class="text-[11px] text-blue-100/50 font-light">Building Standards. Creating Opportunities.</p>
+    </div>
+  </div>
+</footer>
+<script>
+  var qhYear = document.getElementById('qh-year');
+  if (qhYear) { qhYear.textContent = new Date().getFullYear(); }
+</script>
+
+<script>
+  const progressBar = document.getElementById('progress-bar');
+  function updateProgress() {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progressBar.style.width = scrolled + '%';
+  }
+  document.addEventListener('scroll', updateProgress, { passive: true });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), (entry.target.dataset.delay || 0));
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach((el, i) => {
+    el.dataset.delay = (i % 4) * 70;
+    revealObserver.observe(el);
+  });
+
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const rx = ((y / r.height) - 0.5) * -8;
+      const ry = ((x / r.width) - 0.5) * 8;
+      card.style.transform = `perspective(600px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(600px) rotateX(0) rotateY(0) translateY(0)';
+    });
+  });
+
+  function filterInsights(category, chipEl) {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chipEl.classList.add('active');
+
+    document.querySelectorAll('.article-card').forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.classList.remove('hidden-card');
+      } else {
+        card.classList.add('hidden-card');
+      }
+    });
+  }
+</script>

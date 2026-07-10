@@ -1,0 +1,625 @@
+<!-- Google Fonts & Tailwind CSS CSS/JS Loader (Required for Styles) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&family=Playfair+Display:ital,wght=0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght=400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          serif: ['"Playfair Display"', 'serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+        colors: {
+          brand: {
+            navy: '#012169',
+            crimson: '#C8102E',
+            slate: '#0F172A',
+            cream: '#F8FAFC'
+          }
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  .serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
+  .blur-glow { filter: blur(120px); opacity: 0.35; }
+
+  #progress-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, #012169, #C8102E); z-index: 100; transition: width 0.1s ease-out; }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .tilt-card { transition: transform 0.15s ease-out, box-shadow 0.3s ease; transform-style: preserve-3d; will-change: transform; }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .partner-card { transition: all 0.35s cubic-bezier(0.16,1,0.3,1); }
+  .partner-card:hover { transform: translateY(-4px); border-color: #012169; box-shadow: 0 12px 30px -12px rgba(1,33,105,0.25); }
+
+  .approach-step .step-circle { transition: all 0.4s ease; }
+  .approach-step:hover .step-circle { transform: scale(1.08); }
+
+  /* Tab Button Hover Fixes to prevent white text clash */
+  .area-btn:not(.bg-brand-navy):hover span { color: #012169 !important; }
+  .area-btn.bg-brand-navy span { color: #ffffff !important; }
+
+  ::selection { background: #C8102E; color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { transition: none !important; opacity: 1 !important; transform: none !important; }
+  }
+</style>
+
+<!-- MAIN WRAPPER CONTAINER -->
+<div class="font-sans text-brand-slate relative" style="background-color: #FAF9F6; overflow-x: hidden;">
+
+  <div id="progress-bar"></div>
+
+<!-- ============ SITE HEADER ============ -->
+<header class="sticky top-0 z-50 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-slate-200/60">
+  <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center shrink-0">
+      <img src="logo.png" alt="Qualifications House UK" class="h-9 md:h-10 w-auto object-contain">
+    </a>
+    <nav class="hidden lg:flex items-center gap-9 text-xs font-semibold tracking-widest uppercase">
+      <a href="index.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">Home</a>
+      <a href="about.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">About</a>
+      <a href="brand.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">Our Brands</a>
+      <a href="impact.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">Impact</a>
+      <a href="insights.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">Insights</a>
+      <a href="partnership.html" class="hover:text-brand-crimson transition-colors duration-300 text-brand-crimson">Partnership</a>
+      <a href="contact.html" class="hover:text-brand-crimson transition-colors duration-300 text-slate-600">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="mailto:Info@qh-uk.com" class="hidden md:inline-flex bg-brand-navy text-white text-[11px] font-semibold tracking-widest uppercase px-6 py-3 rounded-full hover:bg-brand-crimson transition-all duration-300">Get in Touch</a>
+      <button id="qh-menu-btn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 text-brand-navy" aria-label="Toggle menu">
+        <svg id="qh-menu-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg id="qh-menu-icon-close" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="qh-mobile-menu" class="hidden lg:hidden border-t border-slate-200/60 bg-[#FAF9F6]">
+    <nav class="flex flex-col px-6 py-4 gap-1 text-sm font-semibold tracking-wide">
+      <a href="index.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">Home</a>
+      <a href="about.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">About</a>
+      <a href="brand.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">Our Brands</a>
+      <a href="impact.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">Impact</a>
+      <a href="insights.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">Insights</a>
+      <a href="partnership.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-brand-crimson">Partnership</a>
+      <a href="contact.html" class="py-3 border-b border-slate-100 hover:text-brand-crimson text-slate-700">Contact</a>
+      <a href="mailto:Info@qh-uk.com" class="mt-3 text-center bg-brand-navy text-white text-xs font-semibold tracking-widest uppercase px-6 py-3 rounded-full">Get in Touch</a>
+    </nav>
+  </div>
+</header>
+<script>
+  (function () {
+    var btn = document.getElementById('qh-menu-btn');
+    var menu = document.getElementById('qh-mobile-menu');
+    var iconOpen = document.getElementById('qh-menu-icon-open');
+    var iconClose = document.getElementById('qh-menu-icon-close');
+    if (btn && menu) {
+      btn.addEventListener('click', function () {
+        menu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
+      });
+    }
+  })();
+</script>
+
+
+  <!-- Background Blur Elements -->
+  <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-100 rounded-full blur-glow pointer-events-none -z-10"></div>
+  <div class="absolute top-[1600px] right-0 w-[600px] h-[600px] bg-red-50 rounded-full blur-glow pointer-events-none -z-10"></div>
+  <div class="absolute top-[3600px] left-0 w-[500px] h-[500px] bg-blue-50 rounded-full blur-glow pointer-events-none -z-10"></div>
+
+  <!-- 1. HERO -->
+  <section class="max-w-7xl mx-auto px-6 md:px-12 pt-24 pb-16 md:pt-32 md:pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+      <div class="lg:col-span-9">
+        <span class="text-xs font-bold tracking-widest text-brand-crimson uppercase mb-6 block">Partnerships</span>
+        <h1 class="text-4xl md:text-7xl font-light tracking-tight text-brand-navy leading-[1.08] mb-8">
+          Working Together to<br>
+          <span class="serif-italic font-normal text-brand-slate">Expand</span> Opportunity.
+        </h1>
+        <p class="text-base md:text-lg text-slate-600 font-light leading-relaxed max-w-2xl">
+          At Qualifications House UK, we believe that meaningful educational change is achieved through collaboration.
+        </p>
+      </div>
+      <div class="lg:col-span-3 lg:pt-16 border-t lg:border-t-0 lg:border-l border-slate-300/60 pt-8 lg:pl-8">
+        <p class="text-sm text-slate-500 font-normal leading-relaxed">
+          We work with institutions, governments, employers, awarding organisations, NGOs, and community groups to expand access, improve outcomes, and create sustainable impact.
+        </p>
+      </div>
+    </div>
+    <p class="reveal max-w-3xl text-sm text-slate-500 font-light leading-relaxed mt-10">
+      Whether supporting a university's internationalisation strategy, developing workforce skills, or creating progression pathways for underserved communities, our partnerships are built on trust, expertise, and shared ambition.
+    </p>
+    <div class="w-full h-[1px] bg-gradient-to-r from-slate-200 via-slate-200 to-transparent mt-14 md:mt-20"></div>
+  </section>
+
+  <!-- 2. WHY PARTNER WITH US -->
+  <section class="max-w-7xl mx-auto px-6 md:px-12 pb-24 md:pb-32">
+    <div class="mb-14 reveal">
+      <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-3">The Case for Partnership</span>
+      <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-brand-navy">Why Partner With Us?</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <div class="tilt-card reveal md:col-span-4 bg-white border border-slate-200/70 rounded-3xl p-8 shadow-sm hover:border-brand-navy transition-colors duration-300 flex flex-col justify-between min-h-[260px]">
+        <div class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center mb-6">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#012169" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 010 18 14 14 0 010-18z"></path></svg>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-brand-navy mb-2">A Global Perspective</h3>
+          <p class="text-xs text-slate-500 font-light leading-relaxed">We bring experience across diverse educational systems, helping partners navigate international opportunities while remaining sensitive to local contexts and priorities.</p>
+        </div>
+      </div>
+
+      <div class="reveal md:col-span-4 bg-brand-navy text-white rounded-3xl p-8 shadow-md flex flex-col justify-between min-h-[260px]">
+        <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center mb-6">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1 3-6z"></path></svg>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-white mb-3">Practical Expertise</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[10px] font-medium text-white bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">Qualifications &amp; Assessment</span>
+            <span class="text-[10px] font-medium text-white bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">Higher Education</span>
+            <span class="text-[10px] font-medium text-white bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">English Language Education</span>
+            <span class="text-[10px] font-medium text-white bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">Workforce Development</span>
+            <span class="text-[10px] font-medium text-white bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">Professional Learning</span>
+            <span class="text-[10px] font-medium text-white bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">Educational Technology</span>
+            <span class="text-[10px] font-medium text-white bg-white/10 border border-white/15 px-2.5 py-1 rounded-full">International Partnerships</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tilt-card reveal md:col-span-4 bg-white border border-slate-200/70 rounded-3xl p-8 shadow-sm hover:border-brand-navy transition-colors duration-300 flex flex-col justify-between min-h-[260px]">
+        <div class="w-11 h-11 rounded-xl bg-red-50 flex items-center justify-center mb-6">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11.2A5.8 5.8 0 0012 4a5.8 5.8 0 00-8 6.8C4 17.5 12 22 12 22z"></path></svg>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-brand-navy mb-2">Sustainable Impact</h3>
+          <p class="text-xs text-slate-500 font-light leading-relaxed">We focus on long-term outcomes rather than short-term interventions, ensuring our partnerships deliver measurable value and lasting benefits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PARTNERSHIP AREAS (INTERACTIVE TABS) -->
+  <section id="areas" class="max-w-7xl mx-auto px-6 md:px-12 pb-24 md:pb-32">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <span class="text-xs font-bold tracking-widest text-brand-crimson uppercase block mb-3">Where We Add Value</span>
+      <h2 class="text-3xl md:text-4xl font-light text-brand-navy tracking-tight">Partnership Areas</h2>
+    </div>
+
+    <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8">
+      <!-- Tab buttons -->
+      <div class="lg:col-span-4 flex flex-col gap-2">
+        <button onclick="switchArea(this,'area-he')" class="area-btn w-full text-left p-4 rounded-xl transition-all duration-300 flex items-center justify-between bg-brand-navy text-white shadow-sm font-semibold group">
+          <span class="text-sm text-white">Higher Education Partnerships</span>
+          <span class="text-xs text-white opacity-70">01</span>
+        </button>
+        <button onclick="switchArea(this,'area-schools')" class="area-btn w-full text-left p-4 rounded-xl transition-all duration-300 flex items-center justify-between text-slate-700 hover:bg-slate-200/50 font-semibold group">
+          <span class="text-sm text-slate-700">School Partnerships</span>
+          <span class="text-xs opacity-50 text-slate-500">02</span>
+        </button>
+        <button onclick="switchArea(this,'area-gov')" class="area-btn w-full text-left p-4 rounded-xl transition-all duration-300 flex items-center justify-between text-slate-700 hover:bg-slate-200/50 font-semibold group">
+          <span class="text-sm text-slate-700">Government &amp; Ministry Collaboration</span>
+          <span class="text-xs opacity-50 text-slate-500">03</span>
+        </button>
+        <button onclick="switchArea(this,'area-corp')" class="area-btn w-full text-left p-4 rounded-xl transition-all duration-300 flex items-center justify-between text-slate-700 hover:bg-slate-200/50 font-semibold group">
+          <span class="text-sm text-slate-700">Corporate &amp; Workforce Development</span>
+          <span class="text-xs opacity-50 text-slate-500">04</span>
+        </button>
+        <button onclick="switchArea(this,'area-qual')" class="area-btn w-full text-left p-4 rounded-xl transition-all duration-300 flex items-center justify-between text-slate-700 hover:bg-slate-200/50 font-semibold group">
+          <span class="text-sm text-slate-700">Qualification Recognition &amp; Progression</span>
+          <span class="text-xs opacity-50 text-slate-500">05</span>
+        </button>
+      </div>
+
+      <!-- Tab content -->
+      <div class="lg:col-span-8 bg-white border border-slate-200/70 rounded-3xl p-8 md:p-10 shadow-sm min-h-[380px]">
+        <div id="area-he" class="area-content active">
+          <span class="text-xs font-mono uppercase tracking-widest text-brand-crimson block mb-3 font-semibold">01 / Higher Education</span>
+          <h3 class="text-2xl font-semibold text-brand-navy mb-4">Higher Education Partnerships</h3>
+          <p class="text-sm text-slate-500 font-light leading-relaxed mb-8">Supporting universities and colleges to strengthen academic provision, international engagement, and student success.</p>
+          <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-3">Areas of Support</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Internationalisation Strategies</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">University Partnerships</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Pathway Development</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Academic Capacity Building</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Student Recruitment Initiatives</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">English Language &amp; Academic Readiness Programmes</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Graduate Employability Solutions</span>
+          </div>
+        </div>
+
+        <div id="area-schools" class="area-content hidden">
+          <span class="text-xs font-mono uppercase tracking-widest text-brand-crimson block mb-3 font-semibold">02 / Schools</span>
+          <h3 class="text-2xl font-semibold text-brand-navy mb-4">School Partnerships</h3>
+          <p class="text-sm text-slate-500 font-light leading-relaxed mb-8">Working with schools to improve educational quality, learner outcomes, and teacher effectiveness.</p>
+          <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-3">Areas of Support</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Teacher Professional Development</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">School Improvement Initiatives</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">English Language Programmes</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Student Assessment Solutions</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Academic Pathways</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Leadership Development</span>
+          </div>
+        </div>
+
+        <div id="area-gov" class="area-content hidden">
+          <span class="text-xs font-mono uppercase tracking-widest text-brand-crimson block mb-3 font-semibold">03 / Government</span>
+          <h3 class="text-2xl font-semibold text-brand-navy mb-4">Government &amp; Ministry Collaboration</h3>
+          <p class="text-sm text-slate-500 font-light leading-relaxed mb-8">Supporting national and regional education priorities through evidence-based solutions and strategic partnerships.</p>
+          <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-3">Areas of Support</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Teacher Development Programmes</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Qualification Recognition</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Skills Development Initiatives</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Assessment Solutions</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Workforce Readiness Projects</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Educational Reform Support</span>
+          </div>
+        </div>
+
+        <div id="area-corp" class="area-content hidden">
+          <span class="text-xs font-mono uppercase tracking-widest text-brand-crimson block mb-3 font-semibold">04 / Corporate</span>
+          <h3 class="text-2xl font-semibold text-brand-navy mb-4">Corporate &amp; Workforce Development</h3>
+          <p class="text-sm text-slate-500 font-light leading-relaxed mb-8">Helping organisations build future-ready workforces through targeted professional development and upskilling initiatives.</p>
+          <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-3">Areas of Support</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Leadership Development</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Professional Skills Training</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Workplace Communication</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">English for Professional Purposes</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Certification Programmes</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Talent Development Strategies</span>
+          </div>
+        </div>
+
+        <div id="area-qual" class="area-content hidden">
+          <span class="text-xs font-mono uppercase tracking-widest text-brand-crimson block mb-3 font-semibold">05 / Recognition</span>
+          <h3 class="text-2xl font-semibold text-brand-navy mb-4">Qualification Recognition &amp; Progression</h3>
+          <p class="text-sm text-slate-500 font-light leading-relaxed mb-8">Supporting learners, institutions, and employers in understanding and recognising qualifications across different education systems.</p>
+          <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-3">Areas of Support</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Qualification Benchmarking</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Progression Pathways</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Academic Recognition</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">International Admissions Support</span>
+            <span class="text-xs font-medium text-brand-navy bg-blue-50 border border-blue-100 px-4 py-2 rounded-full">Learner Guidance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SIGNATURE INITIATIVES -->
+  <section class="bg-brand-navy text-white">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 py-24 md:py-28">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="text-xs font-bold tracking-widest text-red-400 uppercase block mb-3">What We Champion</span>
+        <h2 class="text-3xl md:text-4xl font-light tracking-tight text-white">Signature Initiatives</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="tilt-card reveal bg-white/5 border border-white/10 rounded-3xl p-8 hover:border-red-400/60 transition-colors duration-300 min-h-[220px] flex flex-col justify-between">
+          <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center mb-6">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 12l2 2 4-4"></path></svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-white mb-2">Education Without Borders</h3>
+            <p class="text-xs text-blue-100/70 font-light leading-relaxed">Creating opportunities for learners who face barriers to accessing quality education due to geography, conflict, displacement, or socio-economic circumstances.</p>
+          </div>
+        </div>
+        <div class="tilt-card reveal bg-white/5 border border-white/10 rounded-3xl p-8 hover:border-red-400/60 transition-colors duration-300 min-h-[220px] flex flex-col justify-between">
+          <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center mb-6">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8"></path></svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-white mb-2">Access to Higher Education</h3>
+            <p class="text-xs text-blue-100/70 font-light leading-relaxed">Developing alternative progression routes and flexible learning pathways that support learners in achieving their higher education ambitions.</p>
+          </div>
+        </div>
+        <div class="tilt-card reveal bg-white/5 border border-white/10 rounded-3xl p-8 hover:border-red-400/60 transition-colors duration-300 min-h-[220px] flex flex-col justify-between">
+          <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center mb-6">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path></svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-white mb-2">Future Skills and Employability</h3>
+            <p class="text-xs text-blue-100/70 font-light leading-relaxed">Equipping learners and professionals with the knowledge, skills, and competencies required for success in an evolving global economy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WHO WE WORK WITH -->
+  <section class="max-w-7xl mx-auto px-6 md:px-12 py-24 md:py-32">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <span class="text-xs font-bold tracking-widest text-brand-crimson uppercase block mb-3">Our Network</span>
+      <h2 class="text-3xl md:text-4xl font-light text-brand-navy tracking-tight">Who We Work With</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <div class="tilt-card reveal md:col-span-4 bg-white border border-slate-200/70 rounded-3xl p-8 shadow-sm hover:border-brand-navy transition-all duration-300 min-h-[200px] flex flex-col justify-between">
+        <span class="text-slate-300 font-mono text-xs font-bold">01</span>
+        <div><h3 class="text-base font-semibold text-brand-navy mb-1.5">Universities</h3><p class="text-xs text-slate-500 font-light leading-relaxed">Building international partnerships, progression routes, and capacity-building initiatives.</p></div>
+      </div>
+      <div class="reveal md:col-span-4 bg-brand-crimson text-white rounded-3xl p-8 shadow-md min-h-[200px] flex flex-col justify-between">
+        <span class="text-white/60 font-mono text-xs font-bold">02</span>
+        <div><h3 class="text-base font-semibold text-white mb-1.5">Schools</h3><p class="text-xs text-white/80 font-light leading-relaxed">Supporting teacher development, assessment, and educational quality enhancement.</p></div>
+      </div>
+      <div class="tilt-card reveal md:col-span-4 bg-white border border-slate-200/70 rounded-3xl p-8 shadow-sm hover:border-brand-navy transition-all duration-300 min-h-[200px] flex flex-col justify-between">
+        <span class="text-slate-300 font-mono text-xs font-bold">03</span>
+        <div><h3 class="text-base font-semibold text-brand-navy mb-1.5">Governments &amp; Ministries</h3><p class="text-xs text-slate-500 font-light leading-relaxed">Contributing to national education priorities and workforce development strategies.</p></div>
+      </div>
+      <div class="tilt-card reveal md:col-span-4 bg-white border border-slate-200/70 rounded-3xl p-8 shadow-sm hover:border-brand-navy transition-all duration-300 min-h-[200px] flex flex-col justify-between">
+        <span class="text-slate-300 font-mono text-xs font-bold">04</span>
+        <div><h3 class="text-base font-semibold text-brand-navy mb-1.5">Employers</h3><p class="text-xs text-slate-500 font-light leading-relaxed">Developing talent pipelines and workforce capability.</p></div>
+      </div>
+      <div class="reveal md:col-span-4 bg-brand-navy text-white rounded-3xl p-8 shadow-md min-h-[200px] flex flex-col justify-between">
+        <span class="text-blue-200/50 font-mono text-xs font-bold">05</span>
+        <div><h3 class="text-base font-semibold text-white mb-1.5">Awarding Organisations</h3><p class="text-xs text-blue-100/70 font-light leading-relaxed">Supporting qualification delivery, recognition, and progression.</p></div>
+      </div>
+      <div class="tilt-card reveal md:col-span-4 bg-white border border-slate-200/70 rounded-3xl p-8 shadow-sm hover:border-brand-navy transition-all duration-300 min-h-[200px] flex flex-col justify-between">
+        <span class="text-slate-300 font-mono text-xs font-bold">06</span>
+        <div><h3 class="text-base font-semibold text-brand-navy mb-1.5">NGOs &amp; Community Organisations</h3><p class="text-xs text-slate-500 font-light leading-relaxed">Creating educational opportunities for underserved communities.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FEATURED PARTNERSHIP MODELS -->
+  <section class="max-w-7xl mx-auto px-6 md:px-12 pb-24 md:pb-32">
+    <div class="mb-14 reveal">
+      <span class="text-xs font-mono uppercase tracking-widest text-slate-400 block mb-3">How We Structure Collaboration</span>
+      <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-brand-navy">Featured Partnership Models</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300">
+        <h4 class="text-sm font-bold text-brand-navy mb-2">Strategic Partnerships</h4>
+        <p class="text-xs text-slate-400 font-light leading-relaxed">Long-term collaborations aligned with organisational goals and educational priorities.</p>
+      </div>
+      <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300">
+        <h4 class="text-sm font-bold text-brand-navy mb-2">Project-Based Partnerships</h4>
+        <p class="text-xs text-slate-400 font-light leading-relaxed">Targeted initiatives designed to address specific challenges or opportunities.</p>
+      </div>
+      <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300">
+        <h4 class="text-sm font-bold text-brand-navy mb-2">Capacity Building Programmes</h4>
+        <p class="text-xs text-slate-400 font-light leading-relaxed">Professional development and institutional strengthening initiatives.</p>
+      </div>
+      <div class="tilt-card reveal bg-white border border-slate-200/70 rounded-2xl p-7 shadow-sm hover:border-brand-navy transition-colors duration-300">
+        <h4 class="text-sm font-bold text-brand-navy mb-2">Co-Branded Educational Initiatives</h4>
+        <p class="text-xs text-slate-400 font-light leading-relaxed">Collaborative programmes that leverage the strengths of multiple organisations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. OUR APPROACH -->
+  <section class="max-w-7xl mx-auto px-6 md:px-12 py-24 md:py-32 border-t border-slate-200/50">
+    <div class="text-center max-w-2xl mx-auto mb-8 reveal">
+      <span class="text-xs font-bold tracking-widest text-brand-crimson uppercase block mb-3">Our Approach</span>
+      <h2 class="text-3xl md:text-4xl font-light text-brand-navy tracking-tight mb-6">Every partnership begins with understanding.</h2>
+      <p class="text-sm text-slate-500 font-light leading-relaxed">
+        We take the time to understand our partners' goals, challenges, and priorities before developing solutions that are practical, scalable, and sustainable.
+      </p>
+    </div>
+
+    <div class="reveal grid grid-cols-1 sm:grid-cols-4 gap-8 sm:gap-4 max-w-4xl mx-auto mt-16 relative">
+      <div class="hidden sm:block absolute top-7 left-[12%] right-[12%] h-[1px] bg-slate-300 -z-10"></div>
+      <div class="approach-step flex flex-col items-center text-center">
+        <div class="step-circle w-14 h-14 rounded-full bg-brand-navy text-white flex items-center justify-center font-serif italic text-lg mb-4">01</div>
+        <p class="text-sm font-bold text-brand-navy mb-1">Listen</p>
+        <p class="text-xs text-slate-400 font-light">Understanding needs and opportunities.</p>
+      </div>
+      <div class="approach-step flex flex-col items-center text-center">
+        <div class="step-circle w-14 h-14 rounded-full bg-brand-navy text-white flex items-center justify-center font-serif italic text-lg mb-4">02</div>
+        <p class="text-sm font-bold text-brand-navy mb-1">Design</p>
+        <p class="text-xs text-slate-400 font-light">Developing tailored solutions.</p>
+      </div>
+      <div class="approach-step flex flex-col items-center text-center">
+        <div class="step-circle w-14 h-14 rounded-full bg-brand-navy text-white flex items-center justify-center font-serif italic text-lg mb-4">03</div>
+        <p class="text-sm font-bold text-brand-navy mb-1">Deliver</p>
+        <p class="text-xs text-slate-400 font-light">Implementing programmes with excellence.</p>
+      </div>
+      <div class="approach-step flex flex-col items-center text-center">
+        <div class="step-circle w-14 h-14 rounded-full bg-brand-crimson text-white flex items-center justify-center font-serif italic text-lg mb-4">04</div>
+        <p class="text-sm font-bold text-brand-navy mb-1">Evaluate</p>
+        <p class="text-xs text-slate-400 font-light">Measuring impact and driving continuous improvement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. PARTNER NETWORK -->
+  <section class="max-w-7xl mx-auto px-6 md:px-12 py-24 md:py-32 border-t border-slate-200/50">
+    <div class="text-center max-w-2xl mx-auto mb-6 reveal">
+      <span class="text-xs font-bold tracking-widest text-brand-crimson uppercase block mb-3">Trusted Collaborators</span>
+      <h2 class="text-3xl md:text-4xl font-light text-brand-navy tracking-tight">Our Partner Network</h2>
+    </div>
+    <p class="reveal text-center text-xs text-slate-400 font-light mb-14">Full brand assets and formal partnership listings are being finalised with each organisation.</p>
+
+    <div class="reveal grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+      <div class="partner-card bg-white border border-slate-200/70 rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[130px] shadow-sm">
+        <div class="w-10 h-10 rounded-full bg-blue-50 text-brand-navy flex items-center justify-center font-serif italic font-semibold mb-3">O</div>
+        <p class="text-xs font-semibold text-brand-navy leading-tight">Obelus</p>
+      </div>
+      <div class="partner-card bg-white border border-slate-200/70 rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[130px] shadow-sm">
+        <div class="w-10 h-10 rounded-full bg-blue-50 text-brand-navy flex items-center justify-center font-serif italic font-semibold mb-3">D</div>
+        <p class="text-xs font-semibold text-brand-navy leading-tight">University of Derby</p>
+      </div>
+      <div class="partner-card bg-white border border-slate-200/70 rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[130px] shadow-sm">
+        <div class="w-10 h-10 rounded-full bg-blue-50 text-brand-navy flex items-center justify-center font-serif italic font-semibold mb-3">B</div>
+        <p class="text-xs font-semibold text-brand-navy leading-tight">University of Buckingham</p>
+      </div>
+      <div class="partner-card bg-white border border-slate-200/70 rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[130px] shadow-sm">
+        <div class="w-10 h-10 rounded-full bg-red-50 text-brand-crimson flex items-center justify-center font-serif italic font-semibold mb-3">G</div>
+        <p class="text-xs font-semibold text-brand-navy leading-tight">Gatehouse Awards</p>
+      </div>
+      <div class="partner-card bg-white border border-slate-200/70 rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[130px] shadow-sm">
+        <div class="w-10 h-10 rounded-full bg-red-50 text-brand-crimson flex items-center justify-center font-serif italic font-semibold mb-3">I</div>
+        <p class="text-xs font-semibold text-brand-navy leading-tight">Imperial English</p>
+      </div>
+      <div class="partner-card bg-white border border-slate-200/70 rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[130px] shadow-sm">
+        <div class="w-10 h-10 rounded-full bg-blue-50 text-brand-navy flex items-center justify-center font-serif italic font-semibold mb-3">L</div>
+        <p class="text-xs font-semibold text-brand-navy leading-tight">Lincoln House</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CTA -->
+  <section id="contact" class="max-w-7xl mx-auto px-6 md:px-12 py-28 text-center border-t border-slate-200/40">
+    <div class="max-w-2xl mx-auto reveal">
+      <span class="text-xs font-mono tracking-widest text-brand-crimson block mb-4 uppercase font-semibold">Let's Talk</span>
+      <h2 class="text-3xl md:text-5xl font-light tracking-tight text-brand-navy mb-6">Let's Build Something Meaningful Together</h2>
+      <p class="text-sm text-slate-500 font-light leading-relaxed mb-10">
+        Whether you are a university seeking international collaboration, a school looking to strengthen teaching and learning, a government agency exploring workforce development, or an organisation committed to social impact &mdash; we would welcome the opportunity to work with you.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="mailto:Info@qh-uk.com" class="bg-brand-navy text-white text-xs font-semibold tracking-widest uppercase px-10 py-4 rounded-full shadow-md hover:bg-brand-crimson transition-all duration-300 inline-block">
+          Info@qh-uk.com
+        </a>
+        <a href="https://www.qh-uk.com" class="border border-brand-navy text-brand-navy text-xs font-semibold tracking-widest uppercase px-10 py-4 rounded-full hover:bg-brand-navy hover:text-white transition-all duration-300 inline-block">
+          www.qh-uk.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+
+<!-- ============ SITE FOOTER ============ -->
+<footer class="bg-brand-navy text-white mt-24 md:mt-32">
+  <div class="w-full px-6 md:px-12 lg:px-20 pt-16 pb-10 grid grid-cols-1 md:grid-cols-12 gap-12">
+    <div class="md:col-span-4">
+      <img src="logo-white.png" alt="Qualifications House UK" class="h-9 w-auto object-contain mb-4">
+      <p class="text-xs text-blue-100/70 font-light leading-relaxed max-w-xs">
+        Building standards. Creating opportunities. Empowering learners, institutions and communities through education, qualifications and progression pathways.
+      </p>
+      <p class="font-mono text-[10px] tracking-widest uppercase text-blue-100/50 mt-5">
+        Education Without Borders &middot; Opportunity Without Limits
+      </p>
+    </div>
+    <div class="md:col-span-2 md:col-start-6">
+      <span class="text-[10px] font-mono uppercase tracking-widest text-blue-100/50 block mb-4">Explore</span>
+      <ul class="space-y-2.5 text-xs text-blue-100/80 font-medium">
+        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">Our Brands</a></li>
+        <li><a href="impact.html" class="hover:text-white transition-colors">Impact</a></li>
+        <li><a href="insights.html" class="hover:text-white transition-colors">Insights</a></li>
+        <li><a href="partnership.html" class="hover:text-white transition-colors">Partnership</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-3">
+      <span class="text-[10px] font-mono uppercase tracking-widest text-blue-100/50 block mb-4">Our Brands</span>
+      <ul class="space-y-2.5 text-xs text-blue-100/80 font-medium">
+        <li><a href="brand.html" class="hover:text-white transition-colors">Sagson English</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">Sagson Global</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">Sagson Education Portal</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">SmartRead by Sagson</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">Sagson Pathways</a></li>
+        <li><a href="brand.html" class="hover:text-white transition-colors">Sagson Professional</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-3">
+      <span class="text-[10px] font-mono uppercase tracking-widest text-blue-100/50 block mb-4">Contact</span>
+      <ul class="space-y-2.5 text-xs text-blue-100/80 font-medium">
+        <li><a href="mailto:Info@qh-uk.com" class="hover:text-white transition-colors">Info@qh-uk.com</a></li>
+        <li><a href="https://www.qh-uk.com" class="hover:text-white transition-colors">www.qh-uk.com</a></li>
+        <li class="text-blue-100/60 font-normal pt-1">United Kingdom</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="w-full px-6 md:px-12 lg:px-20 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-[11px] text-blue-100/50 font-light">&copy; <span id="qh-year"></span> Qualifications House UK. All rights reserved.</p>
+      <p class="text-[11px] text-blue-100/50 font-light">Building Standards. Creating Opportunities.</p>
+    </div>
+  </div>
+</footer>
+<script>
+  var qhYear = document.getElementById('qh-year');
+  if (qhYear) { qhYear.textContent = new Date().getFullYear(); }
+</script>
+
+<script>
+  // Scroll progress
+  const progressBar = document.getElementById('progress-bar');
+  function updateProgress() {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    if(progressBar) progressBar.style.width = scrolled + '%';
+  }
+  document.addEventListener('scroll', updateProgress, { passive: true });
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), (entry.target.dataset.delay || 0));
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach((el, i) => {
+    el.dataset.delay = (i % 4) * 70;
+    revealObserver.observe(el);
+  });
+
+  // Tilt cards
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const rx = ((y / r.height) - 0.5) * -8;
+      const ry = ((x / r.width) - 0.5) * 8;
+      card.style.transform = `perspective(600px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(600px) rotateX(0) rotateY(0) translateY(0)';
+    });
+  });
+
+  // Partnership Areas tab switcher
+  function switchArea(buttonEl, contentId) {
+    document.querySelectorAll('.area-btn').forEach(btn => {
+      btn.className = "area-btn w-full text-left p-4 rounded-xl transition-all duration-300 flex items-center justify-between text-slate-700 hover:bg-slate-200/50 font-semibold group";
+      const txt = btn.querySelector('span:first-child');
+      const num = btn.querySelector('span:last-child');
+      if (txt) txt.className = "text-sm text-slate-700";
+      if (num) num.className = "text-xs opacity-50 text-slate-500";
+    });
+    
+    buttonEl.className = "area-btn w-full text-left p-4 rounded-xl transition-all duration-300 flex items-center justify-between bg-brand-navy text-white shadow-sm font-semibold group";
+    const activeTxt = buttonEl.querySelector('span:first-child');
+    const activeNum = buttonEl.querySelector('span:last-child');
+    if (activeTxt) activeTxt.className = "text-sm text-white";
+    if (activeNum) activeNum.className = "text-xs text-white opacity-70";
+
+    document.querySelectorAll('.area-content').forEach(c => {
+      c.classList.remove('active');
+      c.classList.add('hidden');
+    });
+    
+    const targetContent = document.getElementById(contentId);
+    if(targetContent) {
+      targetContent.classList.remove('hidden');
+      targetContent.classList.add('active');
+    }
+  }
+</script>
